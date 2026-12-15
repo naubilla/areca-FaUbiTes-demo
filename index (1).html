@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Intelligence, Shared Risk · Underwriting Committee</title>
+<style>
+:root{--white:#fff;--deep:#064F84;--ink:#213243;--teal:#006D85;--fteal:#007686;--gold:#D3A024;--pgold:#FFF2D4;--lblue:#EFF6FA;--aqua:#E5F3F7;--rule:#BCCDD9;--slate:#4B5F6F;--navy:#224153;--ok:#0B6B4C;--okbg:#E3F4EC;--bad:#9A3B1E}
+*{box-sizing:border-box}
+html,body{margin:0;background:#F6F9FB;color:var(--ink)}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.serif{font-family:"Times New Roman",Times,Georgia,serif}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* top bar */
+.top{background:linear-gradient(100deg,var(--navy),var(--deep) 60%,var(--teal));color:#fff;border-bottom:3px solid var(--gold)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:"Times New Roman",Times,serif;font-size:21px;font-weight:bold;letter-spacing:.2px}
+.tag{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:3px 8px;border-radius:999px}
+.role{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.banner{background:var(--pgold);color:#5B4300;font-size:12.5px;text-align:center;padding:5px 10px;border-bottom:1px solid #F0DDA8}
+/* shell */
+.shell{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:250px 1fr;gap:18px}
+nav.steps{position:sticky;top:12px;align-self:start;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.prog{height:6px;background:var(--aqua);border-radius:99px;overflow:hidden;margin:4px 2px 12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--deep));transition:width .4s}
+.stepbtn{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:9px;color:var(--ink)}
+.stepbtn .n{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:var(--slate);background:#fff}
+.stepbtn b{display:block;font-size:14px}
+.stepbtn small{color:var(--slate);font-size:12px}
+.stepbtn[aria-current="step"]{background:var(--lblue)}
+.stepbtn[aria-current="step"] .n{border-color:var(--deep);color:var(--deep)}
+.stepbtn.done .n{background:var(--deep);border-color:var(--deep);color:#fff}
+.stepbtn:disabled{opacity:.45;cursor:not-allowed}
+.side-note{font-size:12px;color:var(--slate);border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}
+/* panels */
+.panel{display:none;animation:fade .35s ease-out}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 14px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 4px}
+h1,h2,h3{font-family:"Times New Roman",Times,serif;color:var(--deep);margin:0 0 8px;line-height:1.2}
+h1{font-size:27px}h2{font-size:22px}h3{font-size:18px}
+.muted{color:var(--slate)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kpi{background:var(--lblue);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-family:"Times New Roman",Times,serif;font-size:26px;color:var(--deep);line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--slate)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{border:2px solid var(--rule);border-radius:12px;padding:14px;background:#fff;text-align:left;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.path:hover{border-color:var(--teal)}
+.path[aria-pressed="true"]{border-color:var(--deep);box-shadow:0 0 0 3px rgba(6,79,132,.12);background:#FBFDFE}
+.path .ic{font-size:22px}
+.path b{display:block;font-family:"Times New Roman",Times,serif;font-size:19px;color:var(--deep);margin:4px 0}
+.sub{margin-top:14px;border-top:1px dashed var(--rule);padding-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 13px;color:var(--ink);font-size:14px}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.range{display:flex;align-items:center;gap:12px;margin:8px 0}
+.range input{flex:1;accent-color:var(--deep)}
+.bubble{min-width:86px;text-align:center;background:var(--deep);color:#fff;border-radius:8px;padding:5px 8px;font-weight:700}
+.primary{background:var(--deep);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700}
+.primary:disabled{background:#9DB3C4;cursor:not-allowed}
+.ghost{background:#fff;border:1px solid var(--rule);color:var(--teal);border-radius:9px;padding:9px 14px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.callout{border-left:4px solid var(--gold);background:var(--pgold);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.callout.ok{border-color:#4FA37E;background:var(--okbg)}
+.callout.info{border-color:var(--teal);background:var(--aqua)}
+/* quiz */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.opt{border:2px solid var(--rule);border-radius:10px;background:#fff;padding:12px 8px;font-weight:700;color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--deep)}
+.opt.right{border-color:#4FA37E;background:var(--okbg)}
+.opt.wrong{border-color:#D98B6E;background:#FBEDE7}
+/* readout */
+.split{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.readout{background:var(--aqua);border-radius:12px;padding:14px;text-align:center}
+.pct{font-family:"Times New Roman",Times,serif;font-size:48px;font-weight:bold;line-height:1;color:var(--deep)}
+.status{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.status.refer{background:var(--pgold);color:#6B4B00;border:1px solid var(--gold)}
+.status.within{background:var(--okbg);color:var(--ok);border:1px solid #6BB896}
+.def{font-size:12px;color:var(--slate);margin-top:8px;text-align:left}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--slate);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+details.why{margin-top:10px;border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:#fff}
+details.why summary{cursor:pointer;font-weight:700;color:var(--deep)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mini div{background:var(--lblue);border-radius:8px;padding:8px;font-size:13px}
+.mini b{display:block;font-size:18px;color:var(--deep)}
+/* table */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:9px 10px;border-bottom:1px solid var(--rule)}
+tbody tr{cursor:pointer}
+tbody tr:nth-child(even){background:var(--lblue)}
+tbody tr[aria-selected="true"]{background:var(--pgold)!important;outline:2px solid var(--gold);outline-offset:-2px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.refer{background:var(--pgold);color:#6B4B00}
+.pill.within{background:var(--okbg);color:var(--ok)}
+/* checklist */
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;background:#fff}
+.check .t{flex:1}
+.check .t b{display:block}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.seg button{border:0;background:#fff;padding:7px 11px;font-size:13px;color:var(--ink);border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"].rec{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"].pen{background:var(--gold);color:#3D2C00}
+.gate{border-radius:12px;padding:14px;margin-top:10px}
+.gate.closed{background:var(--pgold);border:1px solid var(--gold)}
+.gate.open{background:var(--okbg);border:1px solid #6BB896}
+.gate ul{margin:6px 0 0;padding-left:20px}
+/* memo */
+.decisions{display:grid;gap:8px}
+.dec{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--rule);border-radius:10px;padding:12px;background:#fff;text-align:left;color:var(--ink)}
+.dec[aria-checked="true"]{border-color:var(--deep);background:#FBFDFE}
+.dec:disabled{opacity:.5;cursor:not-allowed}
+.dec .dot{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--rule);margin-top:2px}
+.dec[aria-checked="true"] .dot{border:6px solid var(--deep)}
+textarea{width:100%;min-height:96px;border:1px solid var(--rule);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.memo{font-family:"Times New Roman",Times,serif;font-size:15.5px;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--deep);border-radius:10px;padding:16px 18px;white-space:pre-wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:9px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+footer{max-width:1180px;margin:0 auto;padding:0 18px 28px;font-size:12.5px;color:var(--slate)}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr;padding:12px}
+  nav.steps{position:static;display:flex;gap:4px;overflow-x:auto;padding:8px}
+  nav.steps .prog,.side-note,nav.steps .stepbtn small{display:none}
+  .stepbtn{flex:0 0 auto;padding:6px 8px;align-items:center}
+  .stepbtn b{font-size:13px}
+  .stepbtn:not([aria-current]) b{display:none}
+  nav.steps{justify-content:space-between}
+  .split{grid-template-columns:1fr}
+  .paths{grid-template-columns:1fr}
+  .opts{grid-template-columns:repeat(2,1fr)}
+  .kpis,.mini{grid-template-columns:1fr}
+  .role span{display:none}
+  .check{flex-direction:column}
+  table{font-size:12.5px}
+  th:nth-child(5),td:nth-child(5){display:none}
+  th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="brand">Shared Intelligence, Shared Risk</span>
+  <span class="tag">Underwriting committee</span>
+  <span class="role"><span>Role: committee member</span><span class="avatar" aria-hidden="true">UC</span></span>
+</div></header>
+<div class="banner">DEMO · SYNTHETIC PORTFOLIO · Results are conditional on one faulty release, not annual probabilities</div>
+
+<div class="shell">
+  <nav class="steps" aria-label="Review steps">
+    <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+    <button class="stepbtn" data-go="0"><span class="n">1</span><span><b>Your first call</b><small>Brief and instinct</small></span></button>
+    <button class="stepbtn" data-go="1" disabled><span class="n">2</span><span><b>Predict and reveal</b><small>What the simulation says</small></span></button>
+    <button class="stepbtn" data-go="2" disabled><span class="n">3</span><span><b>Stress the treaty</b><small>Four saved scenarios</small></span></button>
+    <button class="stepbtn" data-go="3" disabled><span class="n">4</span><span><b>Evidence check</b><small>What is on file</small></span></button>
+    <button class="stepbtn" data-go="4" disabled><span class="n">5</span><span><b>Decision memo</b><small>Record and sign off</small></span></button>
+    <p class="side-note">Fixed throughout: 250 dependent firms, USD 12m retained-loss budget per incident, 5% tolerance, 30% quota share and USD 10m excess of USD 10m.</p>
+  </nav>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="panel on" id="p0" aria-labelledby="h0">
+      <div class="card">
+        <p class="eyebrow">Agenda item · Shared AI release</p>
+        <h1 id="h0">250 commercial firms share one AI controller release</h1>
+        <p>A faulty release can disrupt multiple operators at once: fire at some sites, shutdowns at many, claims from neighbours and customers. Applying the treaty to the average gross loss gives USD 10m retained, inside the USD 12m per-incident budget.</p>
+        <div class="kpis">
+          <div class="kpi"><b>250</b><span>dependent firms on one release</span></div>
+          <div class="kpi"><b>USD 10m</b><span>retained at average gross loss</span></div>
+          <div class="kpi"><b>USD 12m</b><span>retained-loss budget per incident</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Would you add more firms that depend on this release?</h2>
+        <p class="muted" style="margin-top:0">Go with your instinct. The model comes next.</p>
+        <div class="paths" role="group" aria-label="Your first call">
+          <button class="path" data-path="add" aria-pressed="false"><span class="ic" aria-hidden="true">＋</span><b>Add exposure</b><span class="muted">The average looks inside budget. Grow the book.</span></button>
+          <button class="path" data-path="refer" aria-pressed="false"><span class="ic" aria-hidden="true">⚑</span><b>Refer for review</b><span class="muted">Something about shared dependence worries me.</span></button>
+        </div>
+
+        <div class="sub" id="sub-add" hidden>
+          <h3>How many dependent firms would you accept?</h3>
+          <div class="range"><label class="sr" for="propose">Proposed dependent firms</label>
+            <input type="range" id="propose" min="260" max="400" step="10" value="300"><span class="bubble" id="proposeOut">300 firms</span></div>
+          <p class="muted" style="margin:0 0 6px">How confident are you?</p>
+          <div class="chips" id="conf" role="group" aria-label="Confidence">
+            <button class="chip" data-v="Low" aria-pressed="false">Low</button><button class="chip" data-v="Medium" aria-pressed="true">Medium</button><button class="chip" data-v="High" aria-pressed="false">High</button>
+          </div>
+          <div class="row"><button class="primary" id="submitAdd">Submit my proposal</button></div>
+        </div>
+
+        <div class="sub" id="sub-refer" hidden>
+          <h3>What worries you most? Pick any.</h3>
+          <div class="chips" id="worries" role="group" aria-label="Concerns">
+            <button class="chip" role="checkbox" aria-checked="false" data-v="Treaty may not combine all losses">Treaty may not combine all losses</button>
+            <button class="chip" role="checkbox" aria-checked="false" data-v="Impacts may cluster">Impacts may cluster</button>
+            <button class="chip" role="checkbox" aria-checked="false" data-v="Deployment data missing">Deployment data missing</button>
+            <button class="chip" role="checkbox" aria-checked="false" data-v="Budget headroom looks thin">Budget headroom looks thin</button>
+          </div>
+          <div class="row"><button class="primary" id="submitRefer" disabled>Submit my referral</button><span class="muted" id="worryHint">Choose at least one concern.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="p1" aria-labelledby="h1">
+      <div class="card">
+        <p class="eyebrow">Before the reveal</p>
+        <h2 id="h1">Predict: at 250 firms, how often does one incident breach USD 12m?</h2>
+        <p class="muted" style="margin-top:0">Breach = retained insured loss above USD 12m, given one faulty release. Assume every covered line can combine at the treaty layer.</p>
+        <div class="opts" role="group" aria-label="Your prediction">
+          <button class="opt" data-q="a">Under 2%</button><button class="opt" data-q="b">2% to 5%</button><button class="opt" data-q="c">5% to 10%</button><button class="opt" data-q="d">Over 10%</button>
+        </div>
+        <p id="quizFb" aria-live="polite"></p>
+      </div>
+      <div class="card" id="reveal" hidden>
+        <p class="eyebrow">Simulation result · all covered lines, 25% affected</p>
+        <div class="split">
+          <div class="readout" aria-live="polite">
+            <div class="pct" id="r-pct">7.66%</div>
+            <div class="muted" style="font-size:13px">chance of breach vs <b>5.00%</b> tolerance</div>
+            <span class="status refer">Above tolerance: referral</span>
+            <p class="def">Capacity at 5%: <b>230 firms</b>. Current exposure: <b>250</b>.</p>
+          </div>
+          <div>
+            <h3 style="margin-bottom:4px">Refer before adding exposure.</h3>
+            <p id="pathMsg" style="margin:0 0 6px"></p>
+            <svg id="chartA" viewBox="0 0 560 250" width="100%" role="img" aria-label="Breach probability curve by dependent firms"></svg>
+            <div class="range"><label for="probe">Drag to explore firm counts</label><input type="range" id="probe" min="0" max="400" step="1" value="250"><span class="bubble" id="probeOut"></span></div>
+          </div>
+        </div>
+        <details class="why">
+          <summary>Why does the average look safe?</summary>
+          <p>Applying the treaty to the <i>average</i> gross loss retains USD 10m, inside budget. But real incidents are lopsided: when many firms are hit together, the USD 10m excess layer is exhausted and everything above USD 20m of eligible loss comes back to the carrier. Too many simulated incidents land there.</p>
+          <div class="mini"><div><b>USD 10m</b>retained at average gross loss</div><div><b>USD 9.35m</b>simulated mean retained loss</div><div><b>7.66%</b>of trials still breach USD 12m</div></div>
+        </details>
+        <div class="row"><button class="primary" data-next="2">Stress the treaty →</button></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="p2" aria-labelledby="h2">
+      <div class="card">
+        <p class="eyebrow">Four saved scenarios</p>
+        <h2 id="h2">Change what the treaty combines and how many firms are harmed</h2>
+        <p class="muted" style="margin-top:0">Select a row. Exposure stays at 250 firms; budget, tolerance, quota share and layer stay fixed.</p>
+        <div class="filters" role="group" aria-label="Filter scenarios">
+          <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="within" aria-pressed="false">Within tolerance</button><button class="chip" data-f="refer" aria-pressed="false">Above tolerance</button>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th>Losses aggregated for excess layer</th><th>Firms affected</th><th class="num">Breach at 250</th><th class="num">Capacity</th><th>Screen</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="split">
+          <div class="readout" aria-live="polite">
+            <div class="pct" id="s-pct"></div>
+            <div class="muted" style="font-size:13px">chance of breach vs <b>5.00%</b> tolerance</div>
+            <span class="status" id="s-status"></span>
+            <p class="def" id="s-cap"></p>
+          </div>
+          <div>
+            <h3 id="s-head" style="margin-bottom:4px"></h3>
+            <p id="s-explain" style="margin:0 0 6px"></p>
+            <svg id="chartB" viewBox="0 0 560 250" width="100%" role="img" aria-label="Breach probability curves for the four scenarios"></svg>
+            <div class="legend" id="legendB"></div>
+          </div>
+        </div>
+        <div class="row"><button class="primary" data-next="3">Check the evidence →</button></div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="panel" id="p3" aria-labelledby="h3">
+      <div class="card">
+        <p class="eyebrow">Evidence on file</p>
+        <h2 id="h3">What has the committee actually received?</h2>
+        <p class="muted" style="margin-top:0">Mark each item. Approval can only be considered when the selected scenario passes the screen <i>and</i> the evidence behind it is received.</p>
+        <div id="checks"></div>
+        <div class="gate" id="gate" aria-live="polite"></div>
+        <div class="row"><button class="primary" data-next="4">Write the decision →</button></div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="panel" id="p4" aria-labelledby="h4">
+      <div class="card">
+        <p class="eyebrow">Committee decision</p>
+        <h2 id="h4">Record your decision</h2>
+        <div class="decisions" role="radiogroup" aria-label="Decision">
+          <button class="dec" role="radio" aria-checked="false" data-d="refer"><span class="dot"></span><span><b>Refer the 250-firm exposure; no increase now</b><br><span class="muted">Hold current terms while the committee obtains release-level dependency and treaty evidence.</span></span></button>
+          <button class="dec" role="radio" aria-checked="false" data-d="limit"><span class="dot"></span><span><b>Limit additional exposure</b><br><span class="muted">Keep the 250 firms and decline new dependent firms until the screen passes.</span></span></button>
+          <button class="dec" role="radio" aria-checked="false" data-d="approve" id="decApprove"><span class="dot"></span><span><b>Approve an increase with conditions</b><br><span class="muted" id="approveNote">Locked until the screen passes and both key evidence items are received.</span></span></button>
+        </div>
+        <h3 style="margin-top:16px">Committee notes</h3>
+        <label class="sr" for="notes">Committee notes</label>
+        <textarea id="notes" placeholder="e.g. Ask the reinsurer for a worked aggregation example; request release and version mapping from the top 20 dependent firms."></textarea>
+      </div>
+      <div class="card">
+        <h3>Decision memo</h3>
+        <div class="memo" id="memo" aria-live="polite"></div>
+        <div class="row">
+          <button class="primary" id="copyMemo">Copy memo</button>
+          <button class="ghost" id="dlMemo">Download .txt</button>
+          <button class="ghost" id="restart">Start again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Synthetic portfolio · 30,000 conditional trials per firm count. Capacity is the largest number of dependent firms whose conditional breach chance stays within 5%. USD 10m is the treaty applied to the average gross input; USD 9.35m is the simulated mean retained loss (all lines, 25%).
+  Sources: <a href="https://docs.google.com/document/d/105YQn-0qoKVkicxHWvEPFyV8IXXu7E91kjxgDP7QnJ4/edit" target="_blank" rel="noopener">proposal (Sections 1, 7, 8, 9)</a> ·
+  <a href="https://docs.google.com/spreadsheets/d/1qPpjbdM3roVUS4tlBhTt3hpWKUW5bAtO/edit?usp=sharing&amp;ouid=100340494849993002254&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">actuarial model (Excel), Simulation and Strategy tabs</a>.
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+// Saved results from 03_Master_Actuarial_Model_CP3.xlsx (Simulation H9/K9, H59/K59, H10/K10, H60/K60)
+// and the matching conditional exceedance curves (30,000 nested trials per count), k = 0..400.
+var DATA = {"all|25":{"b250":0.07656666666666667,"cap":230,"curve":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3e-05,3e-05,3e-05,7e-05,7e-05,0.0001,0.0001,0.0001,0.0001,0.00013,0.00013,0.00013,0.00013,0.00013,0.00017,0.0002,0.0002,0.00023,0.00027,0.00027,0.0003,0.00033,0.00033,0.00033,0.00037,0.00043,0.0005,0.0005,0.00053,0.00053,0.0006,0.00063,0.00067,0.0007,0.0007,0.0007,0.00077,0.00087,0.00097,0.001,0.00113,0.00123,0.00137,0.00143,0.00153,0.00153,0.0016,0.0017,0.00183,0.00187,0.00197,0.00207,0.00223,0.00227,0.00233,0.00247,0.00253,0.0027,0.0028,0.00293,0.0031,0.00327,0.00333,0.00367,0.00383,0.00397,0.00413,0.00423,0.0045,0.00473,0.00503,0.00547,0.00563,0.0059,0.00623,0.00653,0.00693,0.0072,0.0075,0.00787,0.00817,0.0087,0.009,0.0097,0.01013,0.01077,0.01097,0.01123,0.01193,0.0125,0.01317,0.01367,0.0142,0.0147,0.0151,0.01563,0.01603,0.01677,0.0175,0.01797,0.01887,0.01943,0.01987,0.02047,0.0211,0.022,0.02257,0.02317,0.02393,0.02477,0.0256,0.02657,0.02743,0.02813,0.02923,0.03013,0.03097,0.03193,0.03293,0.03377,0.03477,0.0357,0.03677,0.0377,0.0389,0.03973,0.041,0.04173,0.0426,0.0438,0.04487,0.04607,0.04717,0.0482,0.04927,0.05057,0.0518,0.0533,0.05453,0.0556,0.05703,0.05853,0.05997,0.06113,0.0628,0.06407,0.0652,0.06643,0.06793,0.06903,0.0704,0.0721,0.0737,0.07527,0.07657,0.07843,0.08037,0.08227,0.08393,0.08517,0.08673,0.0882,0.0897,0.09153,0.0932,0.09487,0.09627,0.09807,0.09993,0.10207,0.10357,0.1052,0.10673,0.1084,0.11013,0.11167,0.11353,0.11533,0.11747,0.11967,0.1212,0.1233,0.12523,0.12703,0.12917,0.131,0.1326,0.13423,0.13637,0.13843,0.14037,0.14263,0.14447,0.14727,0.1491,0.1512,0.15303,0.15497,0.15677,0.15877,0.161,0.1629,0.16467,0.16713,0.1692,0.17123,0.17323,0.17537,0.1773,0.1797,0.1821,0.1843,0.18653,0.1886,0.19077,0.1929,0.1951,0.19717,0.19973,0.20197,0.20407,0.20637,0.20863,0.2107,0.21263,0.21503,0.2167,0.21893,0.2214,0.2236,0.22573,0.2278,0.23,0.23243,0.2343,0.23633,0.23867,0.2411,0.24327,0.24543,0.24743,0.24947,0.2516,0.25393,0.25653,0.2589,0.26103,0.2631,0.26513,0.26743,0.2695,0.27177,0.27407,0.27643,0.27893,0.28077,0.2827,0.2848,0.28663,0.28853,0.2911,0.29337,0.29557,0.29787,0.30003,0.30247,0.30493,0.30743,0.3098,0.31207,0.31453,0.31667,0.3184,0.32083,0.3236,0.32583,0.3285,0.33137,0.33393,0.33623,0.33847,0.34047,0.3429,0.34513,0.34737,0.35003,0.35197,0.35427,0.35677,0.35927,0.36153,0.3635,0.36577,0.3678,0.37003,0.3722,0.3746,0.37663,0.37893,0.38093,0.3829,0.38517,0.38713,0.3895,0.39157]},"all|15":{"b250":0.010966666666666666,"cap":331,"curve":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3e-05,3e-05,3e-05,3e-05,3e-05,3e-05,3e-05,3e-05,7e-05,7e-05,7e-05,7e-05,7e-05,7e-05,7e-05,7e-05,0.0001,0.0001,0.00013,0.00013,0.00013,0.00013,0.00017,0.00017,0.00017,0.00017,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0003,0.00037,0.00037,0.0004,0.00043,0.00043,0.0005,0.0005,0.0005,0.00053,0.00053,0.00057,0.00057,0.0006,0.00063,0.00067,0.0007,0.0008,0.00083,0.00097,0.00103,0.00113,0.00117,0.0013,0.00133,0.0015,0.00157,0.00167,0.00183,0.00197,0.00203,0.0021,0.00213,0.00223,0.00233,0.00247,0.00253,0.00267,0.00277,0.0029,0.0029,0.003,0.0031,0.0031,0.00327,0.00343,0.0035,0.0036,0.00383,0.004,0.00417,0.00433,0.0044,0.00453,0.0047,0.0047,0.0048,0.00497,0.0051,0.00523,0.00533,0.0054,0.00563,0.00573,0.00587,0.00613,0.00643,0.00667,0.0068,0.0071,0.00723,0.0075,0.0079,0.00813,0.00847,0.0086,0.00883,0.00903,0.00937,0.00973,0.0099,0.0101,0.01043,0.01063,0.01097,0.0112,0.01153,0.01173,0.0122,0.0123,0.01257,0.01293,0.0132,0.01343,0.01377,0.01397,0.01423,0.01457,0.0148,0.0153,0.0156,0.016,0.01643,0.01687,0.0172,0.0175,0.018,0.0185,0.0191,0.01957,0.02013,0.0204,0.0209,0.02123,0.0216,0.02223,0.02307,0.0237,0.02393,0.02433,0.02483,0.0253,0.02597,0.02627,0.02667,0.0271,0.0275,0.0281,0.0286,0.02903,0.02963,0.03007,0.03067,0.0312,0.03183,0.03267,0.0334,0.03387,0.03447,0.03487,0.03533,0.0361,0.0366,0.0369,0.03753,0.0377,0.03823,0.03873,0.03933,0.03997,0.04077,0.04113,0.0415,0.04197,0.04257,0.04313,0.0438,0.04443,0.04503,0.04563,0.0462,0.0469,0.04763,0.0486,0.04903,0.0496,0.0502,0.05093,0.0516,0.05237,0.05307,0.0536,0.05407,0.05467,0.0553,0.05597,0.05643,0.05693,0.0578,0.05877,0.05943,0.06013,0.06083,0.0618,0.0625,0.06347,0.06413,0.06497,0.06567,0.06647,0.06737,0.06823,0.0689,0.0697,0.0704,0.07133,0.07187,0.07253,0.07313,0.07373,0.07437,0.07507,0.07583,0.0766,0.0776,0.07857,0.07973,0.08077,0.0818,0.08257,0.08347,0.08427,0.08513,0.0863,0.08757,0.08857,0.08953,0.0907,0.09167,0.0925,0.09337,0.09423,0.095,0.096,0.09687,0.0973,0.09837,0.09917,0.1,0.10093,0.10187,0.10263,0.10333,0.1044,0.10503]},"fire|25":{"b250":0.5038,"cap":116,"curve":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3e-05,7e-05,0.0001,0.00013,0.00017,0.0002,0.00023,0.00027,0.0003,0.00033,0.00033,0.00037,0.00043,0.00043,0.00053,0.00057,0.00063,0.00063,0.00083,0.0009,0.00103,0.00113,0.00127,0.0014,0.00157,0.0017,0.0019,0.0021,0.00223,0.00247,0.00277,0.00307,0.00337,0.0037,0.004,0.0044,0.00467,0.00503,0.00553,0.00593,0.00657,0.00703,0.00783,0.0084,0.00907,0.00963,0.01033,0.01113,0.01167,0.0127,0.01353,0.01463,0.01547,0.0164,0.0173,0.01823,0.0194,0.02037,0.02147,0.0225,0.02417,0.02527,0.02687,0.02837,0.02997,0.03123,0.0326,0.03447,0.03617,0.03777,0.03907,0.04057,0.04277,0.04453,0.0462,0.0478,0.04943,0.0518,0.0541,0.05623,0.05827,0.05997,0.06223,0.06417,0.0669,0.06893,0.07133,0.07383,0.07587,0.07803,0.08103,0.08363,0.08643,0.08913,0.09203,0.0942,0.0967,0.09933,0.10223,0.10493,0.10863,0.112,0.11513,0.11853,0.1214,0.12487,0.12807,0.13097,0.1345,0.13783,0.14093,0.14423,0.1474,0.15093,0.1542,0.15767,0.16087,0.16423,0.16767,0.17153,0.17473,0.17807,0.1811,0.1854,0.1888,0.19213,0.19557,0.1997,0.20293,0.2065,0.21017,0.21373,0.21673,0.22017,0.2237,0.2274,0.23127,0.2352,0.2399,0.2442,0.2478,0.2514,0.25507,0.2587,0.2622,0.26627,0.2699,0.27373,0.27797,0.28217,0.28643,0.28993,0.29373,0.29763,0.30227,0.30587,0.3096,0.3135,0.31797,0.3215,0.32467,0.3285,0.33207,0.33617,0.34007,0.3434,0.34747,0.35093,0.35557,0.3595,0.36333,0.367,0.37127,0.37463,0.37807,0.3822,0.38557,0.38917,0.39293,0.39663,0.39973,0.40387,0.40763,0.41147,0.4147,0.4177,0.42103,0.4251,0.42843,0.43163,0.43517,0.43907,0.44227,0.44573,0.44917,0.4528,0.45643,0.45927,0.4629,0.46573,0.46937,0.47237,0.47653,0.48033,0.48407,0.4872,0.4898,0.49347,0.49757,0.50073,0.5038,0.50673,0.51,0.5128,0.51563,0.51883,0.5222,0.52483,0.5282,0.531,0.5336,0.5364,0.53957,0.5423,0.54537,0.54893,0.55163,0.5544,0.5568,0.56013,0.5624,0.56537,0.5683,0.57127,0.57383,0.5763,0.57907,0.58233,0.585,0.58817,0.59127,0.59357,0.5959,0.59883,0.60163,0.60427,0.6067,0.60967,0.61227,0.6149,0.6178,0.61993,0.62287,0.625,0.6277,0.6301,0.63277,0.6354,0.63797,0.6405,0.64283,0.6455,0.64843,0.6507,0.65293,0.65553,0.6576,0.66023,0.66247,0.66483,0.6675,0.66987,0.6721,0.67463,0.677,0.67907,0.68123,0.68307,0.68507,0.68707,0.68933,0.69163,0.69367,0.6958,0.6976,0.69953,0.70157,0.70333,0.7059,0.7076,0.70983,0.71157,0.71327,0.71537,0.7174,0.71947,0.7223,0.7243,0.72667,0.72887,0.73073,0.73273,0.73473,0.73697,0.73867,0.74047,0.74203,0.7441,0.7458,0.7475,0.7492,0.75063,0.75207,0.75307,0.75497,0.75647,0.75823,0.76007,0.76217,0.7639,0.76577,0.7675,0.76867,0.7701,0.7717,0.7733,0.77447,0.77587,0.77737,0.7786,0.7805,0.78207,0.78313,0.78493,0.7864,0.78763,0.78903,0.7903,0.79187,0.79333,0.79483,0.7961,0.79727,0.79853,0.7995,0.80113,0.8026,0.804,0.80553,0.80637,0.8076,0.8084,0.80983,0.81107,0.8122,0.81347,0.81437,0.81567,0.81677,0.8179,0.8191]},"fire|15":{"b250":0.1752,"cap":172,"curve":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3e-05,7e-05,7e-05,7e-05,7e-05,7e-05,0.0001,0.0001,0.00013,0.00013,0.00013,0.00013,0.00013,0.00017,0.00017,0.0002,0.00023,0.00023,0.0003,0.0004,0.00043,0.00057,0.00063,0.00077,0.0009,0.00103,0.0011,0.0011,0.0012,0.00127,0.00137,0.0015,0.00153,0.00163,0.00177,0.00187,0.0019,0.00207,0.0024,0.00267,0.00283,0.003,0.00333,0.00357,0.00373,0.00403,0.00423,0.00453,0.0047,0.00497,0.0053,0.00563,0.0058,0.00613,0.00637,0.0067,0.00693,0.00737,0.0078,0.00817,0.00857,0.00897,0.00933,0.00983,0.0102,0.01057,0.0111,0.0116,0.01193,0.0126,0.01317,0.01373,0.01427,0.01483,0.01553,0.01593,0.01647,0.0171,0.01767,0.0181,0.0189,0.0197,0.0202,0.02113,0.02217,0.02293,0.02387,0.02453,0.02567,0.0266,0.0274,0.02823,0.02903,0.0301,0.03093,0.0315,0.03253,0.0335,0.03403,0.03463,0.03583,0.0364,0.03733,0.03837,0.0394,0.0402,0.04147,0.04237,0.04377,0.0449,0.0462,0.04727,0.04847,0.04943,0.05043,0.05197,0.05317,0.05433,0.05563,0.05687,0.05803,0.05907,0.06047,0.06203,0.0633,0.0645,0.06583,0.0674,0.06887,0.0701,0.0714,0.07293,0.07427,0.07543,0.0773,0.07897,0.08027,0.08143,0.08273,0.08427,0.086,0.0877,0.08927,0.09103,0.09283,0.0947,0.09627,0.09773,0.09913,0.1009,0.1021,0.10357,0.10477,0.1065,0.10817,0.10983,0.1109,0.1125,0.11373,0.1155,0.11737,0.11887,0.1207,0.12273,0.1243,0.126,0.1274,0.1296,0.13153,0.13323,0.1349,0.1367,0.1383,0.1403,0.14143,0.14363,0.1457,0.1476,0.14967,0.1518,0.15383,0.15563,0.1576,0.15957,0.161,0.16307,0.1653,0.16733,0.16907,0.17093,0.17283,0.1752,0.17713,0.1788,0.1809,0.18283,0.1848,0.18677,0.18837,0.19057,0.19217,0.1942,0.19573,0.19763,0.19947,0.2011,0.203,0.20493,0.20667,0.20843,0.21017,0.21183,0.21397,0.2158,0.21757,0.21923,0.22093,0.2231,0.22513,0.22677,0.22897,0.23103,0.23303,0.23503,0.23677,0.2385,0.24053,0.24303,0.245,0.24707,0.24913,0.2512,0.25287,0.25507,0.2567,0.25873,0.26037,0.26227,0.26437,0.26603,0.26783,0.2696,0.27137,0.27337,0.27513,0.27697,0.2786,0.28033,0.28213,0.28377,0.28553,0.2874,0.28887,0.29077,0.29267,0.29407,0.29587,0.29813,0.29977,0.30203,0.30403,0.306,0.3075,0.30883,0.3112,0.31353,0.31513,0.317,0.319,0.3213,0.323,0.3249,0.32667,0.3285,0.33027,0.3318,0.33317,0.3351,0.33663,0.33823,0.3404,0.3421,0.34403,0.34557,0.34723,0.3493,0.35113,0.35307,0.35483,0.35653,0.35823,0.36,0.36203,0.3638,0.36523,0.3672,0.3689,0.37057,0.37213,0.37367,0.37537,0.3769,0.37903,0.38073,0.3829,0.38423,0.3859,0.38793,0.38977,0.39177,0.39357,0.3952,0.39733,0.3988,0.40107,0.4025,0.4042,0.40553,0.40697,0.40873,0.41053,0.4121,0.41377,0.41557,0.4174,0.4188,0.42017,0.42183,0.42343,0.42513,0.42673,0.42867,0.43027,0.4319,0.43367,0.4356,0.4373,0.4392,0.44073,0.4424,0.44407,0.44567]}};
+var TOL = 0.05, EXPO = 250, BUDGET = 12;
+var META = {
+  'all|25': {scope:'All covered lines', aff:'25%', color:'#064F84'},
+  'all|15': {scope:'All covered lines', aff:'15% (what-if)', color:'#007686'},
+  'fire|25': {scope:'Own-fire losses only', aff:'25%', color:'#9A3B1E'},
+  'fire|15': {scope:'Own-fire losses only', aff:'15% (what-if)', color:'#D3A024'}
+};
+var ORDER = ['all|25','all|15','fire|25','fire|15'];
+var EXPLAIN = {
+  'all|25':'A lopsided incident can exhaust the excess layer, so the average looks comfortable while too many simulated events breach.',
+  'all|15':'If staged release and fallback limit harm to 15% of dependent firms, and every covered line combines, fewer incidents reach the budget.',
+  'fire|25':'With only own-fire losses eligible, interruption and liability losses never reach the layer and stay with the carrier.',
+  'fire|15':'Fewer affected firms help, but with only own-fire losses eligible too much retained loss still bypasses the layer.'
+};
+var $ = function(id){return document.getElementById(id);};
+var pct = function(p){return (p*100).toFixed(2)+'%';};
+var st = {step:0, maxStep:0, path:null, propose:300, conf:'Medium', worries:[], guess:null, scen:'all|25', filter:'all',
+          ev:{reins:'pending', staged:'pending', mapping:'pending', limits:'pending'}, decision:null, notes:''};
+try { var saved = JSON.parse(localStorage.getItem('areca-uc') || 'null'); if (saved && saved.v === 2) { st = Object.assign(st, saved.st); } } catch(e) {}
+function save(){ try { localStorage.setItem('areca-uc', JSON.stringify({v:2, st:st})); } catch(e) {} }
+function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show');},1800); }
+
+/* ---------- navigation ---------- */
+var stepBtns = document.querySelectorAll('.stepbtn');
+function go(n){
+  st.step = n; if (n > st.maxStep) st.maxStep = n;
+  document.querySelectorAll('.panel').forEach(function(p,i){ p.classList.toggle('on', i===n); });
+  stepBtns.forEach(function(b,i){
+    b.disabled = i > st.maxStep;
+    b.classList.toggle('done', i < st.maxStep || (i===4 && st.decision));
+    if (i===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+  });
+  $('progbar').style.width = (Math.min(st.maxStep,4)/4*100)+'%';
+  if (n===1) renderReveal(); if (n===2) renderScen(); if (n===3) renderGate(); if (n===4) renderMemo();
+  var h = document.querySelector('#p'+n+' h1, #p'+n+' h2'); if (h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth'});
+  save();
+}
+stepBtns.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.go); }); });
+document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.next); }); });
+
+/* ---------- step 1 ---------- */
+function setPath(p){
+  st.path = p;
+  document.querySelectorAll('.path').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.path===p ? 'true':'false'); });
+  $('sub-add').hidden = p!=='add'; $('sub-refer').hidden = p!=='refer';
+  save();
+}
+document.querySelectorAll('.path').forEach(function(b){ b.addEventListener('click', function(){ setPath(b.dataset.path); }); });
+$('propose').addEventListener('input', function(){ st.propose=+this.value; $('proposeOut').textContent=st.propose+' firms'; save(); });
+document.querySelectorAll('#conf .chip').forEach(function(c){ c.addEventListener('click', function(){
+  st.conf=c.dataset.v; document.querySelectorAll('#conf .chip').forEach(function(x){x.setAttribute('aria-pressed', x===c?'true':'false');}); save(); }); });
+function syncWorries(){
+  document.querySelectorAll('#worries .chip').forEach(function(c){ c.setAttribute('aria-checked', st.worries.indexOf(c.dataset.v)>-1 ? 'true':'false'); });
+  $('submitRefer').disabled = st.worries.length===0;
+  $('worryHint').textContent = st.worries.length ? st.worries.length+' selected' : 'Choose at least one concern.';
+}
+document.querySelectorAll('#worries .chip').forEach(function(c){ c.addEventListener('click', function(){
+  var i=st.worries.indexOf(c.dataset.v); if(i>-1) st.worries.splice(i,1); else st.worries.push(c.dataset.v); syncWorries(); save(); }); });
+$('submitAdd').addEventListener('click', function(){ go(1); });
+$('submitRefer').addEventListener('click', function(){ go(1); });
+
+/* ---------- charts ---------- */
+var CW=560, CH=250, L=46, R=14, T=16, B=40;
+function xs(k){ return L + (CW-L-R)*k/400; }
+function ys(p){ return T + (CH-T-B)*(1-p); }
+function axes(){
+  var s='';
+  [0,0.25,0.5,0.75,1].forEach(function(p){ s+='<line x1="'+L+'" x2="'+(CW-R)+'" y1="'+ys(p)+'" y2="'+ys(p)+'" stroke="#E3EAF0"/><text x="'+(L-6)+'" y="'+(ys(p)+4)+'" font-size="11" fill="#4B5F6F" text-anchor="end">'+(p*100)+'%</text>'; });
+  for (var k=0;k<=400;k+=50) s+='<text x="'+xs(k)+'" y="'+(CH-B+16)+'" font-size="11" fill="#4B5F6F" text-anchor="middle">'+k+'</text>';
+  s+='<text x="'+((L+CW-R)/2)+'" y="'+(CH-6)+'" font-size="11.5" fill="#4B5F6F" text-anchor="middle">Dependent firms</text>';
+  s+='<line x1="'+L+'" x2="'+(CW-R)+'" y1="'+ys(TOL)+'" y2="'+ys(TOL)+'" stroke="#D3A024" stroke-width="1.5" stroke-dasharray="5 3"/>';
+  s+='<text x="'+(CW-R)+'" y="'+(ys(TOL)-5)+'" font-size="11" fill="#8A6500" text-anchor="end" font-weight="700">5% tolerance</text>';
+  s+='<line x1="'+xs(EXPO)+'" x2="'+xs(EXPO)+'" y1="'+T+'" y2="'+(CH-B)+'" stroke="#213243" stroke-width="1" stroke-dasharray="2 3"/>';
+  s+='<text x="'+(xs(EXPO)+4)+'" y="'+(T+10)+'" font-size="11" fill="#213243" font-weight="700">Current 250</text>';
+  return s;
+}
+function path(key){ var c=DATA[key].curve, d=''; for (var k=0;k<=400;k+=2){ d+=(k?'L':'M')+xs(k).toFixed(1)+','+ys(c[k]).toFixed(1); } return d; }
+function renderReveal(){
+  var key='all|25', c=DATA[key].curve, k=+$('probe').value, p=c[k];
+  var s=axes();
+  s+='<path d="'+path(key)+'" fill="none" stroke="#064F84" stroke-width="2.4"/>';
+  s+='<circle cx="'+xs(DATA[key].cap)+'" cy="'+ys(c[DATA[key].cap])+'" r="4" fill="#007686"/><text x="'+(xs(DATA[key].cap)-6)+'" y="'+(ys(c[DATA[key].cap])-8)+'" font-size="11" fill="#007686" text-anchor="end" font-weight="700">Capacity 230</text>';
+  if (st.path==='add'){ var pk=st.propose; s+='<line x1="'+xs(pk)+'" x2="'+xs(pk)+'" y1="'+T+'" y2="'+(CH-B)+'" stroke="#9A3B1E" stroke-width="1.5"/><text x="'+(xs(pk)+4)+'" y="'+(T+24)+'" font-size="11" fill="#9A3B1E" font-weight="700">Your '+pk+'</text>'; }
+  s+='<circle cx="'+xs(k)+'" cy="'+ys(p)+'" r="6" fill="#fff" stroke="#D3A024" stroke-width="3"/>';
+  $('chartA').innerHTML=s;
+  $('probeOut').textContent=k+' · '+pct(p);
+  var msg;
+  if (st.path==='add'){
+    var pp=c[st.propose];
+    msg='Your proposal of <b>'+st.propose+' firms</b> ('+st.conf.toLowerCase()+' confidence) would breach the budget in <b>'+pct(pp)+'</b> of simulated incidents, '+(pp/TOL).toFixed(1)+'× the tolerance and '+(st.propose-DATA[key].cap)+' firms beyond modelled capacity. Even today’s 250 already exceeds it.';
+  } else if (st.path==='refer'){
+    msg='Your instinct to refer holds. '+(st.worries.indexOf('Treaty may not combine all losses')>-1?'You flagged treaty aggregation, which turns out to be the biggest swing factor (step 3). ':'')+(st.worries.indexOf('Impacts may cluster')>-1?'You flagged clustering, which is exactly why the average misleads. ':'')+'Even with the most favourable treaty, 250 firms sit 20 above capacity.';
+  } else msg='Even with the most favourable treaty, 250 firms sit 20 above capacity.';
+  $('pathMsg').innerHTML=msg;
+}
+$('probe').addEventListener('input', renderReveal);
+
+/* ---------- step 2 quiz ---------- */
+function renderQuiz(){
+  document.querySelectorAll('.opt').forEach(function(o){
+    o.classList.remove('right','wrong'); o.setAttribute('aria-pressed', o.dataset.q===st.guess?'true':'false');
+    if (st.guess){ if (o.dataset.q==='c') o.classList.add('right'); else if (o.dataset.q===st.guess) o.classList.add('wrong'); }
+  });
+  if (!st.guess){ $('reveal').hidden=true; $('quizFb').textContent=''; return; }
+  var right=st.guess==='c';
+  $('quizFb').innerHTML = right ? '<b>Spot on.</b> The model gives 7.66%, just above the 5% tolerance.' :
+    (st.guess==='a'||st.guess==='b' ? '<b>Lower than the model.</b> It gives 7.66%: the average hides the lopsided incidents.' : '<b>Higher than the model.</b> It gives 7.66%: broad aggregation absorbs much, but not enough.');
+  $('reveal').hidden=false; renderReveal();
+  if (st.maxStep<2){ st.maxStep=Math.max(st.maxStep,1); }
+}
+document.querySelectorAll('.opt').forEach(function(o){ o.addEventListener('click', function(){ st.guess=o.dataset.q; renderQuiz(); save(); }); });
+
+/* ---------- step 3 scenarios ---------- */
+function within(key){ return DATA[key].b250 <= TOL; }
+function renderTable(){
+  var h='';
+  ORDER.forEach(function(key){
+    var w=within(key); if (st.filter==='within' && !w) return; if (st.filter==='refer' && w) return;
+    h+='<tr tabindex="0" data-k="'+key+'" aria-selected="'+(key===st.scen)+'"><td>'+META[key].scope+'</td><td>'+META[key].aff+'</td><td class="num">'+pct(DATA[key].b250)+'</td><td class="num">'+DATA[key].cap+'</td><td><span class="pill '+(w?'within':'refer')+'">'+(w?'Within':'Referral')+'</span></td></tr>';
+  });
+  $('tbody').innerHTML=h || '<tr><td colspan="5" class="muted">No scenario matches this filter.</td></tr>';
+  document.querySelectorAll('#tbody tr[data-k]').forEach(function(r){
+    var pick=function(){ st.scen=r.dataset.k; renderScen(); save(); };
+    r.addEventListener('click', pick);
+    r.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); var n=document.querySelector('#tbody tr[data-k="'+st.scen+'"]'); if(n) n.focus(); } });
+  });
+}
+document.querySelectorAll('[data-f]').forEach(function(b){ b.addEventListener('click', function(){
+  st.filter=b.dataset.f; document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');}); renderTable(); save(); }); });
+function renderScen(){
+  renderTable();
+  var key=st.scen, d=DATA[key], w=within(key);
+  $('s-pct').textContent=pct(d.b250);
+  $('s-status').className='status '+(w?'within':'refer'); $('s-status').textContent = w?'Within tolerance in this scenario':'Above tolerance: referral';
+  $('s-cap').innerHTML='Capacity at 5%: <b>'+d.cap+' firms</b>. '+(d.cap>=EXPO? (d.cap-EXPO)+' firms of headroom.' : (EXPO-d.cap)+' firms over capacity.');
+  $('s-head').textContent = w ? 'Within tolerance in this scenario, if two pieces of evidence hold.' : 'Refer before adding exposure.';
+  $('s-explain').textContent=EXPLAIN[key];
+  var s=axes();
+  ORDER.forEach(function(k){ var sel=k===key; s+='<path d="'+path(k)+'" fill="none" stroke="'+META[k].color+'" stroke-width="'+(sel?3:1.3)+'" opacity="'+(sel?1:.35)+'"/>'; });
+  s+='<circle cx="'+xs(EXPO)+'" cy="'+ys(d.b250)+'" r="6" fill="#fff" stroke="'+META[key].color+'" stroke-width="3"/>';
+  s+='<text x="'+(xs(EXPO)+10)+'" y="'+(ys(d.b250)+(d.b250>0.9?14:-8))+'" font-size="12" font-weight="700" fill="'+META[key].color+'">'+pct(d.b250)+'</text>';
+  $('chartB').innerHTML=s;
+  $('legendB').innerHTML=ORDER.map(function(k){ return '<span style="'+(k===key?'color:#213243;font-weight:700':'')+'"><i style="background:'+META[k].color+'"></i>'+META[k].scope.replace(' losses','')+' · '+META[k].aff.replace(' (what-if)','')+'</span>'; }).join('');
+}
+
+/* ---------- step 4 evidence ---------- */
+var EV=[
+  {id:'reins', title:'Written reinsurer confirmation', text:'The excess layer aggregates eligible losses across all paid lines for one release.', key:true},
+  {id:'staged', title:'Tested staged release and fallback', text:'Evidence that staged deployment and manual fallback limit how many firms are harmed.', key:true},
+  {id:'mapping', title:'Release and version mapping', text:'Which insureds run which release, with automatic authority recorded.', key:false},
+  {id:'limits', title:'Values and liability limits by firm', text:'Firm counts tracked separately from insured values and limits.', key:false}
+];
+function renderChecks(){
+  $('checks').innerHTML=EV.map(function(e){
+    var v=st.ev[e.id];
+    return '<div class="check"><div class="t"><b>'+e.title+(e.key?' <span class="pill refer">required for approval</span>':'')+'</b><span class="muted">'+e.text+'</span></div>'+
+      '<div class="seg" role="group" aria-label="'+e.title+'"><button class="rec" data-e="'+e.id+'" data-v="received" aria-pressed="'+(v==='received')+'">Received</button><button class="pen" data-e="'+e.id+'" data-v="pending" aria-pressed="'+(v==='pending')+'">Pending</button></div></div>';
+  }).join('');
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ st.ev[b.dataset.e]=b.dataset.v; renderChecks(); renderGate(); save(); var n=document.querySelector('.seg button[data-e="'+b.dataset.e+'"][data-v="'+b.dataset.v+'"]'); if(n) n.focus(); }); });
+}
+function gateOpen(){ return within(st.scen) && st.ev.reins==='received' && st.ev.staged==='received'; }
+function renderGate(){
+  renderChecks();
+  var reasons=[];
+  if (!within(st.scen)) reasons.push('Selected scenario ('+META[st.scen].scope.toLowerCase()+', '+META[st.scen].aff+' affected) breaches in '+pct(DATA[st.scen].b250)+', above 5%.');
+  if (st.ev.reins!=='received') reasons.push('No written confirmation that all paid lines aggregate.');
+  if (st.ev.staged!=='received') reasons.push('No tested evidence that staged release and fallback limit harm.');
+  var g=$('gate');
+  if (!reasons.length){ g.className='gate open'; g.innerHTML='<b>Gate open: approval with conditions may be considered.</b> The screen passes in this scenario and both key items are on file. Committee approval remains the final step.'; }
+  else { g.className='gate closed'; g.innerHTML='<b>Gate closed: referral.</b> Approval cannot be considered because:<ul>'+reasons.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul>'+(within(st.scen)?'':'<span class="muted">Tip: only all covered lines at 15% affected passes the screen. Try it in step 3.</span>'); }
+}
+
+/* ---------- step 5 memo ---------- */
+function renderDecisions(){
+  var open=gateOpen();
+  $('decApprove').disabled=!open;
+  $('approveNote').textContent = open ? 'Available: scenario passes and both key evidence items are received.' : 'Locked until the screen passes and both key evidence items are received.';
+  if (!open && st.decision==='approve') st.decision=null;
+  document.querySelectorAll('.dec').forEach(function(d){ d.setAttribute('aria-checked', d.dataset.d===st.decision?'true':'false'); });
+}
+document.querySelectorAll('.dec').forEach(function(d){ d.addEventListener('click', function(){ if(d.disabled) return; st.decision=d.dataset.d; renderMemo(); save(); }); });
+$('notes').addEventListener('input', function(){ st.notes=this.value; renderMemo(); save(); });
+var DLABEL={refer:'Refer the 250-firm exposure to committee; no increase now.', limit:'Limit additional exposure; keep the current 250 firms.', approve:'Approve an increase with conditions, subject to committee sign-off.'};
+function memoText(){
+  var d=DATA[st.scen], lines=[];
+  lines.push('UNDERWRITING COMMITTEE MEMO · Shared AI controller release');
+  lines.push('');
+  lines.push('Exposure: 250 dependent firms (synthetic portfolio). Budget USD 12m retained per incident; tolerance 5%.');
+  lines.push('Initial call: '+(st.path==='add' ? 'add exposure to '+st.propose+' firms ('+st.conf.toLowerCase()+' confidence)' : st.path==='refer' ? 'refer for review'+(st.worries.length?' (concerns: '+st.worries.join('; ').toLowerCase()+')':'') : 'not recorded')+'.');
+  lines.push('Baseline evidence: 7.66% conditional breach at 250 firms with all lines aggregating; modelled capacity 230.');
+  lines.push('Scenario reviewed: '+META[st.scen].scope.toLowerCase()+', '+META[st.scen].aff+' affected: '+pct(d.b250)+' breach, capacity '+d.cap+' ('+(within(st.scen)?'within tolerance in this scenario':'referral')+').');
+  lines.push('Evidence: reinsurer aggregation '+st.ev.reins+'; staged release and fallback '+st.ev.staged+'; release mapping '+st.ev.mapping+'; values and limits '+st.ev.limits+'.');
+  lines.push('');
+  lines.push('DECISION: '+(st.decision ? DLABEL[st.decision] : '(select a decision above)'));
+  if (st.notes.trim()) { lines.push(''); lines.push('Notes: '+st.notes.trim()); }
+  lines.push('');
+  lines.push('Basis: one faulty release; conditional, not annual. No pricing credit for untested safeguards.');
+  return lines.join('\n');
+}
+function renderMemo(){ renderDecisions(); $('memo').textContent=memoText(); stepBtns[4].classList.toggle('done', !!st.decision); }
+$('copyMemo').addEventListener('click', function(){
+  var t=memoText();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){toast('Memo copied');},function(){fallbackCopy(t);});
+  else fallbackCopy(t);
+});
+function fallbackCopy(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Memo copied');}catch(e){toast('Copy not available');} ta.remove(); }
+$('dlMemo').addEventListener('click', function(){ var b=new Blob([memoText()],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='committee-memo.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); });
+$('restart').addEventListener('click', function(){
+  st={step:0,maxStep:0,path:null,propose:300,conf:'Medium',worries:[],guess:null,scen:'all|25',filter:'all',ev:{reins:'pending',staged:'pending',mapping:'pending',limits:'pending'},decision:null,notes:''};
+  try{localStorage.removeItem('areca-uc');}catch(e){}
+  init(); go(0); toast('Started again');
+});
+
+/* ---------- init ---------- */
+function init(){
+  setPath(st.path); $('sub-add').hidden = st.path!=='add'; $('sub-refer').hidden = st.path!=='refer';
+  $('propose').value=st.propose; $('proposeOut').textContent=st.propose+' firms';
+  document.querySelectorAll('#conf .chip').forEach(function(x){x.setAttribute('aria-pressed', x.dataset.v===st.conf?'true':'false');});
+  syncWorries(); $('notes').value=st.notes; $('probe').value=250;
+  document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed', x.dataset.f===st.filter?'true':'false');});
+  renderQuiz();
+}
+init(); go(st.step||0);
+})();
+</script>
+</body>
+</html>
