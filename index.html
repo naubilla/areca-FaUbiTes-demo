@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Intelligence, Shared Risk · Underwriting Committee</title>
+<style>
+  :root{
+    --white:#FFFFFF; --deep:#064F84; --ink:#213243; --teal:#006D85; --fteal:#007686;
+    --gold:#D3A024; --pgold:#FFF2D4; --lblue:#EFF6FA; --aqua:#E5F3F7; --rule:#BCCDD9; --slate:#4B5F6F;
+    --ok:#0B6B4C; --okbg:#E3F4EC;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--white);color:var(--ink)}
+  body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .trim{height:6px;background:linear-gradient(90deg,var(--deep),var(--teal));border-bottom:3px solid var(--gold)}
+  main{max-width:860px;margin:0 auto;padding:20px 18px 40px}
+  h1,h2,.serif{font-family:"Times New Roman",Times,Georgia,serif}
+  h1{color:var(--deep);font-size:28px;line-height:1.15;margin:6px 0 2px}
+  .kicker{color:var(--slate);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+  .sub{color:var(--slate);margin:0 0 16px;font-style:italic;font-family:"Times New Roman",Times,serif;font-size:16px}
+  h2{color:var(--deep);font-size:21px;margin:0 0 8px}
+  .card{border:1px solid var(--rule);border-radius:10px;padding:18px;margin:0 0 16px;background:var(--white)}
+  .brief{background:var(--lblue);border-color:var(--lblue)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px;padding:0;list-style:none}
+  .facts li{flex:1 1 150px;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+  .facts b{display:block;font-family:"Times New Roman",Times,serif;font-size:24px;color:var(--deep);line-height:1.1}
+  .facts span{font-size:12.5px;color:var(--slate)}
+  .q{font-family:"Times New Roman",Times,serif;font-size:20px;font-weight:bold;margin:14px 0 10px}
+  .choices{display:flex;flex-wrap:wrap;gap:10px}
+  button,.seg label{font:inherit;cursor:pointer}
+  .btn{flex:1 1 180px;border-radius:8px;padding:12px 16px;font-weight:600;font-size:16px;border:2px solid var(--deep)}
+  .btn.primary{background:var(--deep);color:var(--white)}
+  .btn.secondary{background:var(--white);color:var(--deep)}
+  .btn:hover{filter:brightness(1.08)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hidden{display:none !important}
+  .reveal{animation:fade .35s ease-out}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none}*{transition:none !important}}
+  .ack{margin:0 0 10px;color:var(--slate);font-size:14px}
+  .result{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+  .readout{background:var(--aqua);border-radius:10px;padding:14px;text-align:center}
+  .readout .pct{font-family:"Times New Roman",Times,serif;font-size:46px;font-weight:bold;line-height:1;color:var(--deep)}
+  .readout .vs{font-size:13px;color:var(--slate);margin-top:6px}
+  .status{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+  .status.refer{background:var(--pgold);color:#6B4B00;border:1px solid var(--gold)}
+  .status.within{background:var(--okbg);color:var(--ok);border:1px solid #6BB896}
+  .def{font-size:12.5px;color:var(--slate);margin-top:10px;text-align:left}
+  .verdict{font-family:"Times New Roman",Times,serif;font-size:21px;font-weight:bold;margin:0 0 6px}
+  .verdict.refer{color:var(--deep)}
+  .verdict.within{color:var(--ok)}
+  .explain{margin:0 0 6px}
+  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .chartwrap{margin-top:6px}
+  fieldset{border:0;margin:0 0 12px;padding:0}
+  legend{font-weight:700;margin-bottom:6px;color:var(--ink)}
+  .seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg label{padding:9px 14px;background:var(--white);color:var(--ink);border-right:1px solid var(--rule);font-size:14.5px}
+  .seg label:last-of-type{border-right:0}
+  .seg input:checked+label{background:var(--deep);color:var(--white);font-weight:600}
+  .seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:-3px}
+  .hint{font-size:12.5px;color:var(--slate);margin:4px 0 0}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 28px}
+  .steps{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 10px 8px 40px;margin:0 0 8px;border-radius:8px;background:var(--lblue)}
+  .steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--deep);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps li.need{background:var(--pgold)}
+  .steps li.last{background:var(--aqua);font-weight:600}
+  .reset{background:none;border:1px solid var(--rule);color:var(--teal);border-radius:8px;padding:8px 12px;font-weight:600}
+  .methods{font-size:12.5px;color:var(--slate);border-top:1px solid var(--rule);padding-top:10px;margin-top:6px}
+  .methods a{color:var(--teal)}
+  details summary{cursor:pointer;color:var(--teal);font-weight:600}
+  @media (max-width:640px){
+    h1{font-size:23px}
+    .result{grid-template-columns:1fr}
+    .readout .pct{font-size:40px}
+    .seg{width:100%}
+    .seg label{flex:1 1 50%;text-align:center}
+    main{padding:14px 12px 32px}
+    .card{padding:14px}
+  }
+</style>
+</head>
+<body>
+<div class="trim" aria-hidden="true"></div>
+<main>
+  <p class="kicker">ARECA Case Competition 2026 · Underwriting committee</p>
+  <h1>Shared Intelligence, Shared Risk</h1>
+  <p class="sub">You sit on the carrier's underwriting committee. One decision, about a minute.</p>
+
+  <section class="card brief" id="opening" aria-labelledby="brief-h">
+    <h2 id="brief-h">The brief</h2>
+    <p style="margin:0">250 commercial firms share one AI controller release. A faulty release can disrupt multiple operators at once. Applying the treaty to the average gross loss gives USD 10m retained, inside the USD 12m per-incident budget.</p>
+    <ul class="facts">
+      <li><b>250</b><span>dependent firms on one release</span></li>
+      <li><b>USD 10m</b><span>retained at average gross loss</span></li>
+      <li><b>USD 12m</b><span>retained-loss budget per incident</span></li>
+    </ul>
+    <p class="q" id="question">Would you add more firms that depend on this release?</p>
+    <div class="choices" role="group" aria-labelledby="question">
+      <button type="button" class="btn primary" data-choice="add">Add exposure</button>
+      <button type="button" class="btn secondary" data-choice="refer">Refer for review</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="evidence" aria-labelledby="ev-h" tabindex="-1">
+    <h2 id="ev-h">What the simulation shows</h2>
+    <p class="ack" id="ack"></p>
+    <div class="result">
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        <div class="pct serif" id="pct">7.66%</div>
+        <div class="vs">conditional chance of breach<br>vs <strong>5.00%</strong> tolerance</div>
+        <div class="status refer" id="status">Above tolerance: referral</div>
+        <p class="def"><strong>Breach</strong> = retained insured loss above USD 12m, conditional on one faulty release.</p>
+      </div>
+      <div>
+        <p class="verdict refer" id="verdict">Refer before adding exposure.</p>
+        <p class="explain" id="explain"></p>
+        <div class="chartwrap">
+          <svg id="chart" viewBox="0 0 520 160" width="100%" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Modelled capacity versus current exposure</title>
+            <desc id="chart-desc"></desc>
+            <g id="axis"></g>
+            <rect id="track" x="20" y="52" width="480" height="34" fill="#EFF6FA" rx="3"></rect>
+            <rect id="gap" x="0" y="52" width="0" height="34" fill="#FFF2D4"></rect>
+            <rect id="bar" x="20" y="52" width="0" height="34" fill="#064F84" rx="3"></rect>
+            <text id="barlab" x="0" y="74" font-size="14" font-weight="700" fill="#FFFFFF"></text>
+            <line id="tick" x1="0" x2="0" y1="38" y2="100" stroke="#D3A024" stroke-width="3"></line>
+            <text id="ticklab" x="0" y="30" font-size="13" font-weight="700" fill="#213243" text-anchor="middle">Current 250 firms</text>
+            <text id="gaplab" x="0" y="128" font-size="12.5" fill="#4B5F6F" text-anchor="middle"></text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="alternatives" aria-labelledby="alt-h">
+    <h2 id="alt-h">Try the alternatives</h2>
+    <p style="margin:0 0 10px">Exposure stays at 250 firms. Budget USD 12m, tolerance 5%. Quota share 30% and USD 10m excess of USD 10m stay fixed.</p>
+    <div class="controls">
+      <fieldset>
+        <legend>Losses aggregated for excess reinsurance</legend>
+        <div class="seg">
+          <input type="radio" name="scope" id="scope-all" value="all" checked><label for="scope-all">All covered lines</label>
+          <input type="radio" name="scope" id="scope-fire" value="fire"><label for="scope-fire">Own-fire losses only</label>
+        </div>
+        <p class="hint">Which loss classes may combine at the treaty layer.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Share of dependent firms affected</legend>
+        <div class="seg">
+          <input type="radio" name="aff" id="aff-25" value="25" checked><label for="aff-25">25%</label>
+          <input type="radio" name="aff" id="aff-15" value="15"><label for="aff-15">15% (what-if)</label>
+        </div>
+        <p class="hint">Share of the 250 firms economically harmed, given the incident.</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="card hidden" id="close" aria-labelledby="close-h">
+    <h2 id="close-h">The committee decision</h2>
+    <ol class="steps" id="steps"></ol>
+    <button type="button" class="reset" id="reset">Replay from the brief</button>
+  </section>
+
+  <div class="methods">
+    Synthetic portfolio · 30,000 conditional trials per count. Results are conditional on a single faulty release; they are not annual probabilities. Capacity is the largest number of dependent firms whose conditional breach chance stays within 5%. USD 10m is the treaty applied to the average gross input; the simulated mean retained loss for all lines at 25% is USD 9.35m.
+    <details style="margin-top:6px">
+      <summary>Sources</summary>
+      <p style="margin:6px 0">
+        <a href="https://docs.google.com/document/d/105YQn-0qoKVkicxHWvEPFyV8IXXu7E91kjxgDP7QnJ4/edit" target="_blank" rel="noopener">Proposal: Shared Intelligence, Shared Risk (Sections 1, 7, 8 and 9)</a><br>
+        <a href="https://docs.google.com/spreadsheets/d/1qPpjbdM3roVUS4tlBhTt3hpWKUW5bAtO/edit?usp=sharing&amp;ouid=100340494849993002254&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Actuarial model (Excel): Simulation and Strategy tabs</a>
+      </p>
+    </details>
+  </div>
+</main>
+
+<script>
+(function(){
+  // Saved results: 03_Master_Actuarial_Model_CP3.xlsx, Simulation tab
+  // all/25 = Main·Combined H9,K9 · all/15 = Controls·Combined H59,K59
+  // fire/25 = Main·Restricted H10,K10 · fire/15 = Controls·Restricted H60,K60
+  var PRESETS = {
+    "all|25":  {breach:0.07656666666666667,  capacity:230},
+    "all|15":  {breach:0.010966666666666666, capacity:331},
+    "fire|25": {breach:0.5038,               capacity:116},
+    "fire|15": {breach:0.1752,               capacity:172}
+  };
+  var TOL = 0.05, EXPOSURE = 250, AXMAX = 350;
+  var X0 = 20, XW = 480, VW = 520;
+  function sx(v){ return X0 + XW * v / AXMAX; }
+  function layout(){
+    var w = $('chart').clientWidth || 520;
+    VW = Math.max(320, Math.min(560, Math.round(w)));
+    X0 = 16; XW = VW - 32;
+    $('chart').setAttribute('viewBox', '0 0 ' + VW + ' 160');
+    $('track').setAttribute('x', X0); $('track').setAttribute('width', XW);
+    var g = $('axis'), s = '';
+    var step = VW < 420 ? 100 : 50;
+    for (var v = 0; v <= AXMAX; v += 50){
+      var x = sx(v);
+      s += '<line x1="'+x+'" x2="'+x+'" y1="88" y2="93" stroke="#BCCDD9"/>';
+      if (v % step === 0 || v === AXMAX) s += '<text x="'+x+'" y="107" font-size="12" fill="#4B5F6F" text-anchor="middle">'+v+'</text>';
+    }
+    s += '<text x="'+(X0+XW/2)+'" y="152" font-size="12" fill="#4B5F6F" text-anchor="middle">Dependent firms (modelled capacity at 5% tolerance)</text>';
+    g.innerHTML = s;
+  }
+  var $ = function(id){ return document.getElementById(id); };
+  var choice = null;
+
+
+  function current(){
+    var scope = document.querySelector('input[name=scope]:checked').value;
+    var aff = document.querySelector('input[name=aff]:checked').value;
+    return {scope:scope, aff:aff, data:PRESETS[scope+'|'+aff]};
+  }
+  function pct(p){ return (p*100).toFixed(2) + '%'; }
+
+  function explanation(scope, aff){
+    if (scope==='all' && aff==='25') return 'A lopsided incident can exhaust the excess layer, so the calculation at the average gross loss looks comfortable while too many simulated events breach the budget.';
+    if (scope==='all' && aff==='15') return 'If staged release and fallback limit harm to 15% of dependent firms, and every covered line aggregates, fewer simulated incidents reach the budget.';
+    if (scope==='fire' && aff==='25') return 'With only own-fire losses eligible, interruption and liability losses never reach the layer, so most retained loss stays with the carrier.';
+    return 'Fewer affected firms help, but with only own-fire losses eligible too much retained loss still bypasses the excess layer.';
+  }
+
+  function render(){
+    layout();
+    var c = current(), d = c.data, within = d.breach <= TOL;
+    $('pct').textContent = pct(d.breach);
+    var st = $('status');
+    st.className = 'status ' + (within ? 'within' : 'refer');
+    st.textContent = within ? 'Within tolerance in this scenario' : 'Above tolerance: referral';
+    var vd = $('verdict');
+    vd.className = 'verdict ' + (within ? 'within' : 'refer');
+    vd.textContent = within ? 'Within tolerance in this scenario, if two pieces of evidence hold.' : 'Refer before adding exposure.';
+    $('explain').textContent = explanation(c.scope, c.aff);
+
+    // chart
+    var bx = sx(0), bw = sx(d.capacity) - sx(0), tx = sx(EXPOSURE);
+    $('bar').setAttribute('width', bw);
+    $('bar').setAttribute('fill', within ? '#007686' : '#064F84');
+    var lab = $('barlab');
+    lab.textContent = 'Capacity ' + d.capacity;
+    lab.setAttribute('x', bx + bw - 8); lab.setAttribute('text-anchor', 'end');
+    $('tick').setAttribute('x1', tx); $('tick').setAttribute('x2', tx);
+    $('ticklab').setAttribute('x', tx);
+    var gap = $('gap'), gl = $('gaplab');
+    if (d.capacity < EXPOSURE){
+      gap.setAttribute('x', sx(d.capacity)); gap.setAttribute('width', tx - sx(d.capacity));
+      gl.textContent = (EXPOSURE - d.capacity) + ' firms over capacity';
+      gl.setAttribute('x', Math.min(VW - 70, Math.max(70, (sx(d.capacity)+tx)/2)));
+    } else {
+      gap.setAttribute('width', 0);
+      gl.textContent = (d.capacity - EXPOSURE) + ' firms of headroom';
+      gl.setAttribute('x', Math.min(VW - 70, (tx + sx(d.capacity))/2));
+    }
+    $('chart-desc').textContent = 'Modelled capacity ' + d.capacity + ' firms against current exposure of 250 firms; conditional breach chance ' + pct(d.breach) + ' versus 5% tolerance.';
+
+    // decision steps
+    var s = '';
+    if (within){
+      s += '<li>The screen passes only in this what-if: all covered lines aggregate and 15% of dependent firms are affected.</li>';
+      s += '<li class="need"><strong>Evidence 1:</strong> written reinsurer confirmation that the layer aggregates eligible losses across all paid lines.</li>';
+      s += '<li class="need"><strong>Evidence 2:</strong> tested evidence that staged release and fallback limit how many firms are harmed.</li>';
+      s += '<li class="last">Committee approval is the final step. A passing screen does not approve the risk by itself.</li>';
+    } else {
+      s += '<li>Breach chance of ' + pct(d.breach) + ' exceeds the 5% tolerance at 250 firms; modelled capacity is ' + d.capacity + '.</li>';
+      s += '<li class="need"><strong>Consequence: referral.</strong> Do not add exposure; the committee reviews terms, safeguards or limits on additional exposure.</li>';
+      s += '<li class="last">Committee approval is the final step before any increase.</li>';
+    }
+    $('steps').innerHTML = s;
+  }
+
+  function choose(which){
+    choice = which;
+    $('ack').textContent = which === 'add'
+      ? 'You chose to add exposure. The simulated evidence points the other way.'
+      : 'You chose to refer for review. The simulated evidence supports that.';
+    ['evidence','alternatives','close'].forEach(function(id){
+      var el = $(id); el.classList.remove('hidden'); el.classList.add('reveal');
+    });
+    render();
+    $('evidence').focus({preventScroll:true});
+    $('evidence').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }
+
+  document.querySelectorAll('[data-choice]').forEach(function(b){
+    b.addEventListener('click', function(){ choose(b.getAttribute('data-choice')); });
+  });
+  document.querySelectorAll('input[name=scope],input[name=aff]').forEach(function(r){
+    r.addEventListener('change', render);
+  });
+  $('reset').addEventListener('click', function(){
+    $('scope-all').checked = true; $('aff-25').checked = true;
+    ['evidence','alternatives','close'].forEach(function(id){ $(id).classList.add('hidden'); });
+    choice = null; render();
+    window.scrollTo({top:0, behavior:'auto'});
+    document.querySelector('[data-choice="add"]').focus();
+  });
+  window.addEventListener('resize', function(){ if (!$('evidence').classList.contains('hidden')) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
